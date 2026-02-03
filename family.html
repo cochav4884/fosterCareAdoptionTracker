@@ -6,37 +6,21 @@
 
     <title>Family</title>
 
-    <link
-      rel="icon"
-      type="image/png"
-      href="public/favicon-96x96.png"
-      sizes="96x96"
-    />
+    <link rel="icon" type="image/png" href="public/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <link rel="shortcut icon" href="public/favicon.ico" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="public/apple-touch-icon.png"
-    />
-    <meta
-      name="apple-mobile-web-app-title"
-      content="Foster & Adoption Tracker"
-    />
+    <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Foster & Adoption Tracker" />
     <link rel="manifest" href="public/site.webmanifest" />
 
-   
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-     <link rel="stylesheet" href="styles/index.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/index.css" />
+    <link rel="stylesheet" href="styles/family.css" />
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script
-      src="https://kit.fontawesome.com/16ef79e6fd.js"
-      crossorigin="anonymous"
-    ></script>
+    <script src="https://kit.fontawesome.com/16ef79e6fd.js" crossorigin="anonymous"></script>
   </head>
+
   <body>
     <button type="button" id="backToTop" class="backToTop">Back To Top</button>
     <!-- Navbar -->
@@ -109,23 +93,17 @@
       </div>
     </nav>
 
-    <!-- Header -->
+
+    <!-- HEADER -->
     <header>
       <h1>Family</h1>
       <p>Your family is growing... What now</p>
-      <p>
-        <ul>
-          <li>
-            Explore resources and tips for fostering and adopting children.
-          </li>
-          <li>Find support networks for foster and adoptive families.</li>
-          <li>Learn about the challenges and joys of building a family.</li>
-          <li>
-            Below is a Family File section where you can upload photos and
-            memories of your family journey. 
-          </li>
-        </ul>
-      </p>
+      <ul>
+        <li>Explore resources and tips for fostering and adopting children.</li>
+        <li>Find support networks for foster and adoptive families.</li>
+        <li>Learn about the challenges and joys of building a family.</li>
+        <li>Upload photos and memories of your family journey below.</li>
+      </ul>
     </header>
 
      <!-- Carousel -->
@@ -177,7 +155,8 @@
     <span class="visually-hidden">Next</span>
   </button>
 </div>
-    <!-- Main Content -->
+
+<!-- Main Content -->
     <main>
       <section>
         <h2>Welcome to the Family Page</h2>
@@ -210,21 +189,27 @@
           <a href="resources.html">Resources</a> page.
         </p>
       </section>
-    </main>
+</main>
 
-  <section class="family-file-section">
-  <h2>Family File</h2>
-  <p>Upload photos and memories of your family journey.</p>
+    <!-- FAMILY FILE -->
+    <section class="family-file-section">
+      <h2>Family File</h2>
+      <p>Upload photos and memories of your family journey.</p>
 
-  <div id="familyCardsContainer"></div>
+      <div id="familyCardsContainer"></div>
 
-  <div class="family-file-buttons">
-    <button type="button" id="addFamilyCardBtn" class="btn-add">Add Card</button>
-  </div>
-</section>
+      <div class="family-file-buttons">
+        <button type="button" id="addFamilyCardBtn" class="btn-add">Add Card</button>
+      </div>
+    </section>
 
+    <!-- IMAGE MODAL -->
+    <div id="imageModal" class="image-modal">
+      <span class="image-modal-close">&times;</span>
+      <img class="image-modal-content" id="modalImage" title="family image"/>
+    </div>
 
-    <!-- Footer -->
+   <!-- Footer -->
     <footer class="footer">
       <div class="footer-container">
         <!-- Brand / Creator -->
@@ -286,123 +271,141 @@
       });
     </script>
 
-<script>
-const familyContainer = document.getElementById("familyCardsContainer");
-const addFamilyCardBtn = document.getElementById("addFamilyCardBtn");
-const STORAGE_KEY_FAMILY = "familyFileData";
+    <!-- FAMILY FILE LOGIC -->
+    <script>
+      const familyContainer = document.getElementById("familyCardsContainer");
+      const addFamilyCardBtn = document.getElementById("addFamilyCardBtn");
+      const STORAGE_KEY_FAMILY = "familyFileData";
 
-let familyData = JSON.parse(localStorage.getItem(STORAGE_KEY_FAMILY)) || [];
+      const imageModal = document.getElementById("imageModal");
+      const modalImage = document.getElementById("modalImage");
+      const modalClose = document.querySelector(".image-modal-close");
 
-// Initialize with one card if empty
-if (familyData.length === 0) {
-  familyData.push({ title: "", date: "", members: "", image: "" });
-  saveFamilyData();
-}
+      let familyData = JSON.parse(localStorage.getItem(STORAGE_KEY_FAMILY)) || [];
 
-// Save function
-function saveFamilyData() {
-  localStorage.setItem(STORAGE_KEY_FAMILY, JSON.stringify(familyData));
-}
-
-// Render all cards
-function renderFamilyCards() {
-  familyContainer.innerHTML = "";
-  familyData.forEach((card, index) => {
-    const cardDiv = document.createElement("div");
-    cardDiv.className = "family-card";
-    cardDiv.innerHTML = `
-      <input type="text" placeholder="Title" value="${card.title}" data-field="title">
-      <input type="date" value="${card.date}" data-field="date">
-      <input type="text" placeholder="Family Members" value="${card.members}" data-field="members">
-
-      <div class="image-upload-wrapper">
-        <input type="file" accept="image/*" class="image-input">
-        <div class="image-preview-container"></div>
-      </div>
-
-      <div class="card-btns">
-        <button type="button" class="btn-delete">Delete Card</button>
-        <button type="button" class="btn-reset">Reset Card</button>
-      </div>
-    `;
-    familyContainer.appendChild(cardDiv);
-
-    const inputs = cardDiv.querySelectorAll("input[type=text], input[type=date]");
-    inputs.forEach(input => {
-      input.addEventListener("input", e => {
-        familyData[index][input.dataset.field] = e.target.value;
+      if (familyData.length === 0) {
+        familyData.push({ title: "", date: "", members: "", image: "" });
         saveFamilyData();
-      });
-    });
-
-    // Setup image upload
-    const fileInput = cardDiv.querySelector(".image-input");
-    const previewContainer = cardDiv.querySelector(".image-preview-container");
-
-    if (card.image) {
-      addImagePreview(previewContainer, card.image, index);
-    }
-
-    fileInput.addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        familyData[index].image = reader.result;
-        saveFamilyData();
-        addImagePreview(previewContainer, reader.result, index);
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Reset card
-    cardDiv.querySelector(".btn-reset").addEventListener("click", () => {
-      familyData[index] = { title: "", date: "", members: "", image: "" };
-      saveFamilyData();
-      renderFamilyCards();
-    });
-
-    // Delete card
-    cardDiv.querySelector(".btn-delete").addEventListener("click", () => {
-      if (familyData.length === 1) {
-        alert("You must keep at least one card.");
-        return;
       }
-      familyData.splice(index, 1);
-      saveFamilyData();
+
+      function saveFamilyData() {
+        localStorage.setItem(STORAGE_KEY_FAMILY, JSON.stringify(familyData));
+      }
+
+      function renderFamilyCards() {
+        familyContainer.innerHTML = "";
+
+        familyData.forEach((card, index) => {
+          const cardDiv = document.createElement("div");
+          cardDiv.className = "family-card";
+
+          cardDiv.innerHTML = `
+            <input type="text" placeholder="Title" value="${card.title}" data-field="title">
+            <input type="date" value="${card.date}" data-field="date">
+            <input type="text" placeholder="Family Members" value="${card.members}" data-field="members">
+
+            <div class="image-upload-wrapper">
+              <input type="file" accept="image/*" class="image-input">
+              <div class="image-preview-container"></div>
+            </div>
+
+            <div class="card-btns">
+              <button type="button" class="btn-delete">Delete Card</button>
+              <button type="button" class="btn-reset">Reset Card</button>
+            </div>
+          `;
+
+          familyContainer.appendChild(cardDiv);
+
+          cardDiv.querySelectorAll("input[type=text], input[type=date]").forEach(input => {
+            input.addEventListener("input", e => {
+              familyData[index][input.dataset.field] = e.target.value;
+              saveFamilyData();
+            });
+          });
+
+          const fileInput = cardDiv.querySelector(".image-input");
+          const previewContainer = cardDiv.querySelector(".image-preview-container");
+
+          if (card.image) {
+            addImagePreview(previewContainer, card.image, index);
+          }
+
+          fileInput.addEventListener("change", e => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+              familyData[index].image = reader.result;
+              saveFamilyData();
+              addImagePreview(previewContainer, reader.result, index);
+            };
+            reader.readAsDataURL(file);
+          });
+
+          cardDiv.querySelector(".btn-reset").addEventListener("click", () => {
+            familyData[index] = { title: "", date: "", members: "", image: "" };
+            saveFamilyData();
+            renderFamilyCards();
+          });
+
+          cardDiv.querySelector(".btn-delete").addEventListener("click", () => {
+            if (familyData.length === 1) return alert("At least one card is required.");
+            familyData.splice(index, 1);
+            saveFamilyData();
+            renderFamilyCards();
+          });
+        });
+      }
+
+      function addImagePreview(container, src, index) {
+        container.innerHTML = "";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "image-preview";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Family Image";
+        img.style.cursor = "pointer";
+
+        img.addEventListener("click", () => {
+          modalImage.src = src;
+          imageModal.style.display = "flex";
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-image-btn";
+        removeBtn.innerHTML = "&times;";
+
+        removeBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          familyData[index].image = "";
+          saveFamilyData();
+          renderFamilyCards();
+        });
+
+        wrapper.appendChild(img);
+        wrapper.appendChild(removeBtn);
+        container.appendChild(wrapper);
+      }
+
+      modalClose.addEventListener("click", () => {
+        imageModal.style.display = "none";
+      });
+
+      imageModal.addEventListener("click", e => {
+        if (e.target === imageModal) imageModal.style.display = "none";
+      });
+
+      addFamilyCardBtn.addEventListener("click", () => {
+        familyData.push({ title: "", date: "", members: "", image: "" });
+        saveFamilyData();
+        renderFamilyCards();
+      });
+
       renderFamilyCards();
-    });
-  });
-}
-
-// Helper: add image preview with remove button
-function addImagePreview(container, src, cardIndex) {
-  container.innerHTML = "";
-  const wrapper = document.createElement("div");
-  wrapper.className = "image-preview";
-  wrapper.innerHTML = `
-    <img src="${src}" alt="Family Image">
-    <button type="button" class="remove-image-btn">&times;</button>
-  `;
-  container.appendChild(wrapper);
-
-  wrapper.querySelector(".remove-image-btn").addEventListener("click", () => {
-    familyData[cardIndex].image = "";
-    saveFamilyData();
-    renderFamilyCards();
-  });
-}
-
-// Add new card
-addFamilyCardBtn.addEventListener("click", () => {
-  familyData.push({ title: "", date: "", members: "", image: "" });
-  saveFamilyData();
-  renderFamilyCards();
-});
-
-// Initial render
-renderFamilyCards();
-
-</script>
+    </script>
   </body>
 </html>
