@@ -1,0 +1,120 @@
+/* =========================
+   BASE STYLES
+========================= */
+:root {
+  --blue-dark: #1f3a5f;
+  --blue-main: #3a6ea5;
+  --blue-light: #e6f0fa;
+  --grey-dark: #2b2b2b;
+  --grey-light: #f2f4f6;
+  --white: #ffffff;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  background-color: var(--grey-light);
+  color: var(--grey-dark);
+  line-height: 1.7;
+}
+
+/* =========================
+   LEGAL CONTENT CONTAINER
+========================= */
+.legal-container {
+  max-width: 900px;
+  margin: 3rem auto;
+  background-color: var(--white);
+  padding: 3rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.legal-container h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+.legal-container p {
+  margin-bottom: 1rem;
+}
+
+/* =========================
+   POLICY CONTENT CONTAINER
+========================= */
+/* privacyLegal.css */
+.policy-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+  color: var(--grey-dark);
+}
+.policy-container h2 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+.policy-container p {
+  margin-bottom: 1rem;
+}
+.updated {
+  font-size: 0.85rem;
+  color: var(--grey-medium);
+  margin-bottom: 1.5rem;
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+h1 {
+  color: var(--blue-dark);
+  margin-bottom: 0.5rem;
+}
+
+.updated {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  color: var(--blue-main);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* =========================
+   LINKS
+========================= */
+.back-link {
+  display: inline-block;
+  margin-top: 3rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--blue-main);
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 576px) {
+  .legal-container {
+    margin: 1.5rem;
+    padding: 2rem;
+  }
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Foster Adoption Tracker</title>
+
+    <link rel="icon" type="image/png" href="public/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="shortcut icon" href="public/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Foster & Adoption Tracker" />
+    <link rel="manifest" href="public/site.webmanifest" />
+
+    
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/index.css" />
+    <link rel="stylesheet" href="styles/privacyLegal.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script
+      src="https://kit.fontawesome.com/16ef79e6fd.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <button type="button" id="backToTop" class="backToTop">Back To Top</button>
+    <!-- A grey horizontal navbar that becomes vertical on small screens -->
+ <nav class="navbar navbar-expand-sm bg-light">
+  <div class="container-fluid">
+
+    <!-- Logo + Brand -->
+    <a href="index.html" class="navbar-brand d-flex align-items-center">
+      <img src="images/logo.jpg" alt="logo" class="logo" />
+      <span>Foster Adoption Tracker</span>
+    </a>
+
+    <!-- Hamburger Button -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Content -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Links -->
+      <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="foster.html">Foster Care</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="adoption.html">Adoption</a>
+        </li>
+        <li>
+            <a class="nav-link" href="family.html">Family</a>
+        </li>
+      </ul>
+
+      <!-- Dropdown -->
+      <div class="dropdown ms-sm-3">
+        <button
+          type="button"
+          class="btn btn-primary dropdown-toggle"
+          data-bs-toggle="dropdown"
+        >
+          Menu
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="resources.html">Resources</a></li>
+          <li><a class="dropdown-item" href="records.html">Records</a></li>
+          <li><a class="dropdown-item" href="privacyPolicy.html">Privacy Policy</a></li>
+          <li><a class="dropdown-item" href="legalDisclaimer.html">Legal Disclaimer</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Header -->
+    <header>
+      <h1>Legal Disclaimer</h1>
+      <p class="updated">Last updated: 2024</p>
+    </header>
+
+  <main class="legal-container">
+    <section>
+      <h2>General Information</h2>
+      <p>
+        Foster Adoption Tracker is provided for informational and organizational
+        purposes only. The content and tools within this application are not
+        intended to serve as legal, medical, or professional advice.
+      </p>
+    </section>
+
+    <section>
+      <h2>No Legal Advice</h2>
+      <p>
+        Foster care and adoption laws vary by jurisdiction. Users are responsible
+        for consulting qualified professionals or official agencies regarding
+        legal requirements, processes, and obligations.
+      </p>
+    </section>
+
+    <section>
+      <h2>User Responsibility</h2>
+      <p>
+        By using this application, you acknowledge that any decisions made based
+        on the information or tools provided are your own responsibility.
+      </p>
+    </section>
+
+    <section>
+      <h2>Limitation of Liability</h2>
+      <p>
+        The creator of Foster Adoption Tracker shall not be held liable for any
+        loss, damage, or consequences arising from the use or misuse of this
+        application.
+      </p>
+    </section>
+
+    <section>
+      <h2>Accuracy of Information</h2>
+      <p>
+        While reasonable efforts are made to ensure accuracy, the creator makes
+        no guarantees regarding completeness, reliability, or timeliness of any
+        information presented.
+      </p>
+    </section>
+
+    <section>
+      <h2>Acceptance of Terms</h2>
+      <p>
+        Continued use of this application constitutes acceptance of this
+        disclaimer and its terms.
+      </p>
+    </section>
+  </main>
+
+   <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Brand / Creator -->
+    <div class="footer-brand">
+      <p class="footer-title">Foster Adoption Tracker</p>
+      <p class="footer-subtitle">
+        Supporting foster and adoption families with clarity and care
+      </p>
+
+      <p class="footer-creator">Created & Designed by</p>
+      <p class="footer-name">Corinne Padilla</p>
+
+      <a
+        href="https://www.linkedin.com/in/corinne-padilla-3ba8bb238/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+      >
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+    </div>
+
+    <!-- Legal Links -->
+    <div class="footer-links">
+      <a href="privacyPolicy.html" class="footer-link-simple">Privacy Policy</a>
+      <span class="footer-divider">•</span>
+      <a href="legalDisclaimer.html" class="footer-link-simple">Legal Disclaimer</a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © 2026 Foster Adoption Tracker. All rights reserved.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+    <script>
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add("show");
+    } else {
+      backToTopBtn.classList.remove("show");
+    }
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+</script>
+
+</body>
+</html>
